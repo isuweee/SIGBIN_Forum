@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGBIN</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+
+                <div class="logo-container">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-3T9v0sP5MdK5lGTnH9ZdJtH3lUUrk4.png" alt="SIGBIN Logo" class="logo-image">
+                </div>
+                <h2 class="forum-title">Anonymous Forum</h2>
+                <p class="tagline">NAME DROP SA BABALAGBAGIN NIYO</p>
+                <button id="deletedMessagesBtn" class="deleted-messages-btn" style="display: none;">🗑️ Deleted Messages</button>
+            </div>
+        </header>
+
+        <section class="submit-section">
+            <div class="form-container">
+                <div class="form-card">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Write your anonymous message here..."
+                        rows="4"
+                    ></textarea>
+
+                    <div class="name-input-container">
+                        <input 
+                            type="text" 
+                            id="nameInput" 
+                            placeholder="Your name (required for token key, hidden)"
+                            required
+                            class="name-input equal-width"
+                        >
+                        <input 
+                            type="text" 
+                            id="nicknameInput" 
+                            placeholder="Nickname (optional, public, visible)"
+                            class="nickname-input equal-width"
+                        >
+                    </div>
+
+                    <div class="color-section">
+                        <p class="emotion-header">Pick your emotion based on color (Inside Out Emotions)</p>
+                        <div class="color-palette" id="colorPalette"></div>
+                    </div>
+
+                    <button id="submitBtn" class="submit-btn">Submit Anonymously</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="messages-section">
+            <div class="admin-controls" id="adminControls" style="display: none;">
+                <div class="admin-controls-content">
+                    <div class="bulk-actions">
+                        <button id="selectAllBtn" class="control-btn">Select All</button>
+                        <button id="deselectAllBtn" class="control-btn">Deselect All</button>
+                        <button id="deleteSelectedBtn" class="delete-selected-btn" disabled>
+                            Delete Selected (<span id="selectedCount">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <p class="no-messages" id="noMessages">No messages yet. Be the first to share something.</p>
+            </div>
+        </section>
+
+        <div id="passwordModal" class="modal">
+            <div class="modal-content">
+                <h3>Delete Access</h3>
+                <input type="password" id="passwordInput" placeholder="Enter admin password">
+                <div class="modal-buttons">
+                    <button id="loginBtn">Login</button>
+                    <button id="cancelBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deleted Messages Modal -->
+        <div id="deletedMessagesModal" class="modal">
+            <div class="modal-content deleted-messages-modal">
+                <div class="modal-header">
+                    <h3>🗑️ Deleted Messages</h3>
+                    <span class="close-deleted-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="deletedMessagesList" class="deleted-messages-list">
+                        <!-- Deleted messages will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Password Modal -->
+        <div id="changePasswordModal" class="modal">
+            <div class="modal-content">
+                <h3>Change Password</h3>
+                <input type="password" id="oldPasswordInput" placeholder="Enter old password">
+                <input type="password" id="newPasswordInput" placeholder="Enter new password">
+                <div class="modal-buttons">
+                    <button id="changePasswordBtn">Update</button>
+                    <button id="cancelChangePasswordBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Controls removed per request -->
+
+    <script src="script.js"></script>
+</body>
+</html>
